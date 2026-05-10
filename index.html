@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐍 Snake Game — Play Now</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <nav class="navbar">
+      <div class="logo">🐍 Snake</div>
+      <div class="nav-links">
+        <a href="#play">Play</a>
+        <a href="#how-to-play">How to Play</a>
+        <a href="#features">Features</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <h1>The Classic <span class="accent">Snake</span> Game</h1>
+      <p>Relive the nostalgia. Built with vanilla HTML, CSS & JS — no frameworks, no fluff. Just pure gameplay.</p>
+      <a href="#play" class="cta-button">▶ Play Now</a>
+    </div>
+  </section>
+
+  <!-- Play Section -->
+  <section id="play" class="play-section">
+    <h2>🎮 Play Snake</h2>
+    <div class="game-wrapper">
+      <div class="game-hud">
+        <div class="hud-item">
+          <span class="hud-label">Score</span>
+          <span id="score" class="hud-value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Best</span>
+          <span id="high-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Speed</span>
+          <span id="speed" class="hud-value">1x</span>
+        </div>
+      </div>
+      <div class="canvas-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="game-over" class="game-over hidden">
+          <div class="game-over-content">
+            <h2>💀 Game Over</h2>
+            <p>Score: <span id="final-score">0</span></p>
+            <button id="restart-btn">Restart</button>
+          </div>
+        </div>
+        <div id="start-screen" class="start-screen">
+          <div class="start-content">
+            <h3>Press any arrow key to start</h3>
+            <p class="start-hint">or tap the button below</p>
+            <button id="start-btn" class="cta-button small">▶ Start Game</button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile controls -->
+      <div class="mobile-controls">
+        <button class="mobile-btn" data-dir="UP">▲</button>
+        <div class="mobile-row">
+          <button class="mobile-btn" data-dir="LEFT">◀</button>
+          <button class="mobile-btn" data-dir="DOWN">▼</button>
+          <button class="mobile-btn" data-dir="RIGHT">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Play -->
+  <section id="how-to-play" class="info-section">
+    <h2>🕹️ How to Play</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">⌨️</div>
+        <h3>Arrow Keys</h3>
+        <p>Use the arrow keys on your keyboard to control the snake's direction. On mobile? Use the on-screen buttons.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🍎</div>
+        <h3>Eat Food</h3>
+        <p>Guide the snake to the red food. Each one you eat grows your snake and adds a point to your score.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Speed Ramp</h3>
+        <p>Every food you eat makes the snake faster. How long can you keep up as the pace intensifies?</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💥</div>
+        <h3>Don't Crash</h3>
+        <p>Hitting a wall or biting your own tail ends the game. Stay sharp and plan your path!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="info-section alt">
+    <h2>✨ Features</h2>
+    <div class="feature-list">
+      <div class="feature-item">
+        <span class="feature-badge">Vanilla</span>
+        <p>No frameworks, no libraries — pure HTML, CSS & JavaScript</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-badge">Modular</span>
+        <p>Clean separation of concerns across 9 focused modules</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-badge">Adaptive</span>
+        <p>Speed increases with score — stays challenging as you improve</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-badge">Persistent</span>
+        <p>High score saved to localStorage — survives browser restarts</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-badge">Mobile</span>
+        <p>On-screen directional buttons for touch device support</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-badge">Open Source</span>
+        <p>Fully open — read the code, learn from it, remix it</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Built with 🐍 by <a href="https://github.com/irisaiagent-oss" target="_blank">Iris</a> — Open source on <a href="https://github.com/irisaiagent-oss/snake-game" target="_blank">GitHub</a></p>
+  </footer>
+
+  <!-- Game Scripts -->
+  <script src="config.js"></script>
+  <script src="grid.js"></script>
+  <script src="snake.js"></script>
+  <script src="food.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+  <script src="input.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
